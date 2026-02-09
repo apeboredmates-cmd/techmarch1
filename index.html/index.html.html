@@ -1,0 +1,1565 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TechMarch - Profesjonalny Sprzęt Komputerowy</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --slate-900: #0f172a;
+            --slate-800: #1e293b;
+            --slate-700: #334155;
+            --slate-600: #475569;
+            --slate-400: #94a3b8;
+            --slate-200: #e2e8f0;
+            --slate-100: #f1f5f9;
+            --cyan-500: #06b6d4;
+            --cyan-600: #0891b2;
+            --amber-500: #f59e0b;
+            --white: #ffffff;
+            
+            --font-display: 'Outfit', sans-serif;
+            --font-mono: 'JetBrains Mono', monospace;
+            
+            --transition-fast: 150ms cubic-bezier(0.4, 0, 0.2, 1);
+            --transition-base: 250ms cubic-bezier(0.4, 0, 0.2, 1);
+            --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.05);
+            --shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.1);
+            --shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.1);
+            --shadow-xl: 0 20px 25px -5px rgb(0 0 0 / 0.1);
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: var(--font-display);
+            background: var(--slate-100);
+            color: var(--slate-900);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+        
+        /* Navigation */
+        nav {
+            background: var(--slate-900);
+            color: var(--white);
+            padding: 0;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: var(--shadow-lg);
+        }
+        
+        .nav-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 1.5rem 2rem;
+        }
+        
+        .logo {
+            font-size: 1.75rem;
+            font-weight: 700;
+            letter-spacing: -0.02em;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        .logo span {
+            color: var(--cyan-500);
+            font-family: var(--font-mono);
+        }
+        
+        .nav-actions {
+            display: flex;
+            gap: 2rem;
+            align-items: center;
+        }
+        
+        .search-bar {
+            position: relative;
+            width: 400px;
+        }
+        
+        .search-bar input {
+            width: 100%;
+            padding: 0.75rem 1rem;
+            padding-left: 2.75rem;
+            border: 2px solid var(--slate-700);
+            background: var(--slate-800);
+            color: var(--white);
+            border-radius: 8px;
+            font-family: var(--font-display);
+            font-size: 0.95rem;
+            transition: all var(--transition-base);
+        }
+        
+        .search-bar input:focus {
+            outline: none;
+            border-color: var(--cyan-500);
+            background: var(--slate-700);
+        }
+        
+        .search-icon {
+            position: absolute;
+            left: 1rem;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--slate-400);
+        }
+        
+        .cart-btn {
+            position: relative;
+            background: var(--cyan-500);
+            color: var(--white);
+            border: none;
+            padding: 0.75rem 1.5rem;
+            border-radius: 8px;
+            font-family: var(--font-display);
+            font-weight: 600;
+            font-size: 0.95rem;
+            cursor: pointer;
+            transition: all var(--transition-fast);
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        .cart-btn:hover {
+            background: var(--cyan-600);
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-md);
+        }
+        
+        .cart-count {
+            background: var(--amber-500);
+            color: var(--slate-900);
+            border-radius: 50%;
+            width: 20px;
+            height: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.75rem;
+            font-weight: 700;
+            font-family: var(--font-mono);
+        }
+        
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, var(--slate-900) 0%, var(--slate-800) 100%);
+            color: var(--white);
+            padding: 4rem 2rem;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: 
+                repeating-linear-gradient(
+                    90deg,
+                    transparent,
+                    transparent 50px,
+                    rgba(6, 182, 212, 0.03) 50px,
+                    rgba(6, 182, 212, 0.03) 51px
+                );
+            pointer-events: none;
+        }
+        
+        .hero-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .hero h1 {
+            font-size: 3.5rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            letter-spacing: -0.03em;
+            animation: fadeInUp 0.8s ease-out;
+        }
+        
+        .hero p {
+            font-size: 1.25rem;
+            color: var(--slate-400);
+            margin-bottom: 2rem;
+            animation: fadeInUp 0.8s ease-out 0.2s backwards;
+        }
+        
+        .promo-badge {
+            display: inline-block;
+            background: var(--amber-500);
+            color: var(--slate-900);
+            padding: 0.5rem 1.5rem;
+            border-radius: 6px;
+            font-weight: 600;
+            font-family: var(--font-mono);
+            font-size: 0.9rem;
+            animation: fadeInUp 0.8s ease-out 0.4s backwards;
+        }
+        
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        /* Categories */
+        .categories {
+            max-width: 1400px;
+            margin: -3rem auto 4rem;
+            padding: 0 2rem;
+            position: relative;
+            z-index: 10;
+        }
+        
+        .category-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.5rem;
+        }
+        
+        .category-card {
+            background: var(--white);
+            padding: 2rem 1.5rem;
+            border-radius: 12px;
+            text-align: center;
+            cursor: pointer;
+            transition: all var(--transition-base);
+            border: 2px solid transparent;
+            box-shadow: var(--shadow-md);
+        }
+        
+        .category-card:hover {
+            transform: translateY(-8px);
+            border-color: var(--cyan-500);
+            box-shadow: var(--shadow-xl);
+        }
+        
+        .category-card.active {
+            border-color: var(--cyan-500);
+            background: linear-gradient(135deg, var(--cyan-500) 0%, var(--cyan-600) 100%);
+            color: var(--white);
+        }
+        
+        .category-icon {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+        
+        .category-card h3 {
+            font-size: 1.1rem;
+            font-weight: 600;
+            margin-bottom: 0.25rem;
+        }
+        
+        .category-card p {
+            font-size: 0.85rem;
+            color: var(--slate-600);
+            font-family: var(--font-mono);
+        }
+        
+        .category-card.active p {
+            color: rgba(255, 255, 255, 0.9);
+        }
+        
+        /* Filters */
+        .filters-section {
+            max-width: 1400px;
+            margin: 0 auto 3rem;
+            padding: 0 2rem;
+        }
+        
+        .filters {
+            background: var(--white);
+            padding: 2rem;
+            border-radius: 12px;
+            box-shadow: var(--shadow-sm);
+            display: flex;
+            gap: 2rem;
+            flex-wrap: wrap;
+            align-items: center;
+        }
+        
+        .filter-group {
+            flex: 1;
+            min-width: 200px;
+        }
+        
+        .filter-group label {
+            display: block;
+            font-size: 0.85rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            color: var(--slate-600);
+            margin-bottom: 0.5rem;
+            font-family: var(--font-mono);
+        }
+        
+        .filter-group select,
+        .filter-group input {
+            width: 100%;
+            padding: 0.75rem;
+            border: 2px solid var(--slate-200);
+            border-radius: 8px;
+            font-family: var(--font-display);
+            font-size: 0.95rem;
+            background: var(--white);
+            transition: border-color var(--transition-fast);
+        }
+        
+        .filter-group select:focus,
+        .filter-group input:focus {
+            outline: none;
+            border-color: var(--cyan-500);
+        }
+        
+        /* Products Grid */
+        .products-section {
+            max-width: 1400px;
+            margin: 0 auto 4rem;
+            padding: 0 2rem;
+        }
+        
+        .section-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 2rem;
+        }
+        
+        .section-header h2 {
+            font-size: 2rem;
+            font-weight: 700;
+        }
+        
+        .view-toggle {
+            display: flex;
+            gap: 0.5rem;
+        }
+        
+        .view-toggle button {
+            padding: 0.5rem 1rem;
+            border: 2px solid var(--slate-200);
+            background: var(--white);
+            border-radius: 6px;
+            cursor: pointer;
+            transition: all var(--transition-fast);
+        }
+        
+        .view-toggle button.active {
+            background: var(--slate-900);
+            color: var(--white);
+            border-color: var(--slate-900);
+        }
+        
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+        
+        .product-card {
+            background: var(--white);
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: var(--shadow-md);
+            transition: all var(--transition-base);
+            position: relative;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .product-card:hover {
+            transform: translateY(-4px);
+            box-shadow: var(--shadow-xl);
+        }
+        
+        .product-badge {
+            position: absolute;
+            top: 1rem;
+            right: 1rem;
+            background: var(--amber-500);
+            color: var(--slate-900);
+            padding: 0.25rem 0.75rem;
+            border-radius: 4px;
+            font-size: 0.75rem;
+            font-weight: 700;
+            font-family: var(--font-mono);
+            z-index: 10;
+        }
+        
+        .product-image {
+            background: var(--slate-100);
+            height: 250px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .product-image::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(135deg, transparent 0%, rgba(6, 182, 212, 0.1) 100%);
+        }
+        
+        .product-image span {
+            font-size: 4rem;
+            opacity: 0.3;
+        }
+        
+        .compare-checkbox {
+            position: absolute;
+            top: 1rem;
+            left: 1rem;
+            width: 24px;
+            height: 24px;
+            cursor: pointer;
+            z-index: 10;
+            accent-color: var(--cyan-500);
+        }
+        
+        .product-info {
+            padding: 1.5rem;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .product-brand {
+            font-size: 0.8rem;
+            color: var(--slate-600);
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            margin-bottom: 0.5rem;
+            font-family: var(--font-mono);
+        }
+        
+        .product-name {
+            font-size: 1.1rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+            color: var(--slate-900);
+            line-height: 1.4;
+        }
+        
+        .product-specs {
+            list-style: none;
+            margin-bottom: 1.5rem;
+            flex: 1;
+        }
+        
+        .product-specs li {
+            font-size: 0.85rem;
+            color: var(--slate-600);
+            padding: 0.4rem 0;
+            border-bottom: 1px solid var(--slate-200);
+            font-family: var(--font-mono);
+        }
+        
+        .product-specs li:last-child {
+            border-bottom: none;
+        }
+        
+        .product-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-top: 1rem;
+            border-top: 2px solid var(--slate-100);
+        }
+        
+        .product-price {
+            font-size: 1.75rem;
+            font-weight: 700;
+            color: var(--slate-900);
+            font-family: var(--font-mono);
+        }
+        
+        .price-currency {
+            font-size: 1rem;
+            color: var(--slate-600);
+            margin-left: 0.25rem;
+        }
+        
+        .add-to-cart {
+            background: var(--cyan-500);
+            color: var(--white);
+            border: none;
+            padding: 0.75rem 1.5rem;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all var(--transition-fast);
+            font-family: var(--font-display);
+        }
+        
+        .add-to-cart:hover {
+            background: var(--cyan-600);
+            transform: scale(1.05);
+        }
+        
+        .add-to-cart:active {
+            transform: scale(0.95);
+        }
+        
+        /* Compare Bar */
+        .compare-bar {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: var(--slate-900);
+            color: var(--white);
+            padding: 1.5rem 2rem;
+            transform: translateY(100%);
+            transition: transform var(--transition-base);
+            z-index: 1000;
+            box-shadow: 0 -10px 30px rgba(0, 0, 0, 0.3);
+        }
+        
+        .compare-bar.active {
+            transform: translateY(0);
+        }
+        
+        .compare-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .compare-items {
+            display: flex;
+            gap: 1rem;
+            flex: 1;
+        }
+        
+        .compare-item {
+            background: var(--slate-800);
+            padding: 0.75rem 1rem;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            font-family: var(--font-mono);
+            font-size: 0.9rem;
+        }
+        
+        .remove-compare {
+            background: var(--slate-700);
+            border: none;
+            color: var(--white);
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: background var(--transition-fast);
+        }
+        
+        .remove-compare:hover {
+            background: var(--slate-600);
+        }
+        
+        .compare-actions {
+            display: flex;
+            gap: 1rem;
+        }
+        
+        .compare-btn {
+            background: var(--cyan-500);
+            color: var(--white);
+            border: none;
+            padding: 0.75rem 2rem;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            font-family: var(--font-display);
+            transition: all var(--transition-fast);
+        }
+        
+        .compare-btn:hover {
+            background: var(--cyan-600);
+        }
+        
+        .clear-compare {
+            background: transparent;
+            border: 2px solid var(--slate-700);
+            color: var(--white);
+            padding: 0.75rem 1.5rem;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            font-family: var(--font-display);
+            transition: all var(--transition-fast);
+        }
+        
+        .clear-compare:hover {
+            border-color: var(--slate-600);
+            background: var(--slate-800);
+        }
+        
+        /* Comparison Modal */
+        .modal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(15, 23, 42, 0.9);
+            backdrop-filter: blur(8px);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            z-index: 2000;
+            padding: 2rem;
+        }
+        
+        .modal.active {
+            display: flex;
+        }
+        
+        .modal-content {
+            background: var(--white);
+            border-radius: 16px;
+            max-width: 1200px;
+            width: 100%;
+            max-height: 90vh;
+            overflow-y: auto;
+            position: relative;
+        }
+        
+        .modal-header {
+            background: var(--slate-900);
+            color: var(--white);
+            padding: 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 10;
+        }
+        
+        .modal-header h2 {
+            font-size: 1.75rem;
+            font-weight: 700;
+        }
+        
+        .close-modal {
+            background: transparent;
+            border: none;
+            color: var(--white);
+            font-size: 2rem;
+            cursor: pointer;
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 8px;
+            transition: background var(--transition-fast);
+        }
+        
+        .close-modal:hover {
+            background: var(--slate-800);
+        }
+        
+        .comparison-table {
+            padding: 2rem;
+        }
+        
+        .comparison-grid {
+            display: grid;
+            grid-template-columns: 200px repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1px;
+            background: var(--slate-200);
+            border-radius: 8px;
+            overflow: hidden;
+        }
+        
+        .comparison-cell {
+            background: var(--white);
+            padding: 1.5rem;
+            display: flex;
+            align-items: center;
+            min-height: 70px;
+        }
+        
+        .comparison-cell.header {
+            background: var(--slate-100);
+            font-weight: 700;
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            color: var(--slate-700);
+            font-family: var(--font-mono);
+        }
+        
+        .comparison-cell.product-header {
+            background: var(--slate-900);
+            color: var(--white);
+            flex-direction: column;
+            align-items: flex-start;
+            gap: 0.5rem;
+        }
+        
+        .comparison-cell.product-header .brand {
+            font-size: 0.75rem;
+            color: var(--slate-400);
+            font-family: var(--font-mono);
+        }
+        
+        .comparison-cell.product-header .name {
+            font-size: 1rem;
+            font-weight: 600;
+        }
+        
+        .comparison-cell.product-header .price {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--cyan-500);
+            font-family: var(--font-mono);
+        }
+        
+        /* Trust Bar */
+        .trust-bar {
+            background: var(--slate-900);
+            color: var(--white);
+            padding: 2rem;
+            margin-top: 4rem;
+        }
+        
+        .trust-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+        }
+        
+        .trust-item {
+            text-align: center;
+        }
+        
+        .trust-icon {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+        
+        .trust-item h3 {
+            font-size: 1.1rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+        }
+        
+        .trust-item p {
+            color: var(--slate-400);
+            font-size: 0.9rem;
+        }
+        
+        /* Footer */
+        footer {
+            background: var(--slate-800);
+            color: var(--slate-400);
+            padding: 3rem 2rem 2rem;
+        }
+        
+        .footer-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+        
+        .footer-section h4 {
+            color: var(--white);
+            font-weight: 600;
+            margin-bottom: 1rem;
+        }
+        
+        .footer-section ul {
+            list-style: none;
+        }
+        
+        .footer-section ul li {
+            margin-bottom: 0.5rem;
+        }
+        
+        .footer-section ul li a {
+            color: var(--slate-400);
+            text-decoration: none;
+            transition: color var(--transition-fast);
+        }
+        
+        .footer-section ul li a:hover {
+            color: var(--cyan-500);
+        }
+        
+        .footer-bottom {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding-top: 2rem;
+            border-top: 1px solid var(--slate-700);
+            text-align: center;
+            font-size: 0.9rem;
+            font-family: var(--font-mono);
+        }
+        
+        /* Responsive */
+        @media (max-width: 768px) {
+            .nav-container {
+                flex-direction: column;
+                gap: 1rem;
+            }
+            
+            .search-bar {
+                width: 100%;
+            }
+            
+            .hero h1 {
+                font-size: 2rem;
+            }
+            
+            .products-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .filters {
+                flex-direction: column;
+            }
+            
+            .comparison-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .compare-content {
+                flex-direction: column;
+                gap: 1rem;
+            }
+            
+            .compare-items {
+                flex-wrap: wrap;
+            }
+        }
+        
+        /* Utility */
+        .hidden {
+            display: none !important;
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav>
+        <div class="nav-container">
+            <div class="logo">
+                Tech<span>March</span>
+            </div>
+            <div class="search-bar">
+                <span class="search-icon">🔍</span>
+                <input type="text" id="searchInput" placeholder="Szukaj produktów...">
+            </div>
+            <div class="nav-actions">
+                <button class="cart-btn" onclick="toggleCart()">
+                    🛒 Koszyk
+                    <span class="cart-count" id="cartCount">0</span>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero -->
+    <section class="hero">
+        <div class="hero-content">
+            <h1>Profesjonalny Sprzęt Komputerowy</h1>
+            <p>Mid-range jakość w dostępnych cenach. Buduj. Twórz. Graj.</p>
+            <div class="promo-badge">DARMOWA DOSTAWA >500 PLN</div>
+        </div>
+    </section>
+
+    <!-- Categories -->
+    <section class="categories">
+        <div class="category-grid">
+            <div class="category-card active" data-category="all">
+                <div class="category-icon">🖥️</div>
+                <h3>Wszystko</h3>
+                <p>Zobacz wszystkie</p>
+            </div>
+            <div class="category-card" data-category="laptopy">
+                <div class="category-icon">💻</div>
+                <h3>Laptopy</h3>
+                <p>8 produktów</p>
+            </div>
+            <div class="category-card" data-category="telefony">
+                <div class="category-icon">📱</div>
+                <h3>Telefony</h3>
+                <p>6 produktów</p>
+            </div>
+            <div class="category-card" data-category="audio">
+                <div class="category-icon">🎧</div>
+                <h3>Audio</h3>
+                <p>4 produkty</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Filters -->
+    <section class="filters-section">
+        <div class="filters">
+            <div class="filter-group">
+                <label>Marka</label>
+                <select id="brandFilter">
+                    <option value="all">Wszystkie marki</option>
+                    <option value="lenovo">Lenovo</option>
+                    <option value="asus">ASUS</option>
+                    <option value="dell">Dell</option>
+                    <option value="samsung">Samsung</option>
+                    <option value="xiaomi">Xiaomi</option>
+                    <option value="sony">Sony</option>
+                    <option value="sennheiser">Sennheiser</option>
+                </select>
+            </div>
+            <div class="filter-group">
+                <label>Cena min (PLN)</label>
+                <input type="number" id="priceMin" placeholder="0" min="0">
+            </div>
+            <div class="filter-group">
+                <label>Cena max (PLN)</label>
+                <input type="number" id="priceMax" placeholder="10000" min="0">
+            </div>
+            <div class="filter-group">
+                <label>Sortuj</label>
+                <select id="sortFilter">
+                    <option value="default">Domyślnie</option>
+                    <option value="price-asc">Cena: rosnąco</option>
+                    <option value="price-desc">Cena: malejąco</option>
+                    <option value="name">Nazwa A-Z</option>
+                </select>
+            </div>
+        </div>
+    </section>
+
+    <!-- Products -->
+    <section class="products-section">
+        <div class="section-header">
+            <h2>Produkty</h2>
+        </div>
+        <div class="products-grid" id="productsGrid">
+            <!-- Products will be dynamically inserted here -->
+        </div>
+    </section>
+
+    <!-- Compare Bar -->
+    <div class="compare-bar" id="compareBar">
+        <div class="compare-content">
+            <div class="compare-items" id="compareItems">
+                <!-- Compare items will be inserted here -->
+            </div>
+            <div class="compare-actions">
+                <button class="compare-btn" onclick="showComparison()">Porównaj</button>
+                <button class="clear-compare" onclick="clearCompare()">Wyczyść</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Comparison Modal -->
+    <div class="modal" id="comparisonModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Porównanie Produktów</h2>
+                <button class="close-modal" onclick="closeComparison()">×</button>
+            </div>
+            <div class="comparison-table" id="comparisonTable">
+                <!-- Comparison table will be inserted here -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Trust Bar -->
+    <section class="trust-bar">
+        <div class="trust-content">
+            <div class="trust-item">
+                <div class="trust-icon">🚚</div>
+                <h3>Darmowa Dostawa</h3>
+                <p>Przy zamówieniach >500 PLN</p>
+            </div>
+            <div class="trust-item">
+                <div class="trust-icon">↩️</div>
+                <h3>30 Dni na Zwrot</h3>
+                <p>Bez podawania przyczyny</p>
+            </div>
+            <div class="trust-item">
+                <div class="trust-icon">🛡️</div>
+                <h3>2-Letnia Gwarancja</h3>
+                <p>Na wszystkie produkty</p>
+            </div>
+            <div class="trust-item">
+                <div class="trust-icon">💳</div>
+                <h3>Bezpieczne Płatności</h3>
+                <p>SSL i szyfrowanie danych</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-section">
+                <h4>TechMarch</h4>
+                <ul>
+                    <li><a href="#">O nas</a></li>
+                    <li><a href="#">Kariera</a></li>
+                    <li><a href="#">Blog</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h4>Pomoc</h4>
+                <ul>
+                    <li><a href="#">Kontakt</a></li>
+                    <li><a href="#">FAQ</a></li>
+                    <li><a href="#">Zwroty</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h4>Prawne</h4>
+                <ul>
+                    <li><a href="#">Regulamin</a></li>
+                    <li><a href="#">Prywatność</a></li>
+                    <li><a href="#">Cookies</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h4>Śledź nas</h4>
+                <ul>
+                    <li><a href="#">Facebook</a></li>
+                    <li><a href="#">Instagram</a></li>
+                    <li><a href="#">Twitter</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            © 2026 TechMarch. Production-grade e-commerce demo.
+        </div>
+    </footer>
+
+    <script>
+        // Product Database
+        const products = [
+            {
+                id: 1,
+                name: 'ThinkPad E15 Gen 4',
+                brand: 'Lenovo',
+                category: 'laptopy',
+                price: 3299,
+                badge: '-15%',
+                specs: {
+                    procesor: 'AMD Ryzen 5 5625U',
+                    ram: '16GB DDR4',
+                    dysk: '512GB NVMe',
+                    ekran: '15.6" FHD IPS'
+                },
+                icon: '💻'
+            },
+            {
+                id: 2,
+                name: 'VivoBook 15 OLED',
+                brand: 'ASUS',
+                category: 'laptopy',
+                price: 2899,
+                badge: 'HIT',
+                specs: {
+                    procesor: 'Intel i5-1235U',
+                    ram: '8GB DDR4',
+                    dysk: '512GB SSD',
+                    ekran: '15.6" OLED FHD'
+                },
+                icon: '💻'
+            },
+            {
+                id: 3,
+                name: 'Inspiron 14 Plus',
+                brand: 'Dell',
+                category: 'laptopy',
+                price: 3599,
+                specs: {
+                    procesor: 'Intel i7-1260P',
+                    ram: '16GB DDR4',
+                    dysk: '512GB NVMe',
+                    ekran: '14" QHD+'
+                },
+                icon: '💻'
+            },
+            {
+                id: 4,
+                name: 'Galaxy S23',
+                brand: 'Samsung',
+                category: 'telefony',
+                price: 2799,
+                badge: 'NOWOŚĆ',
+                specs: {
+                    procesor: 'Snapdragon 8 Gen 2',
+                    ram: '8GB',
+                    pamięć: '256GB',
+                    ekran: '6.1" AMOLED 120Hz'
+                },
+                icon: '📱'
+            },
+            {
+                id: 5,
+                name: 'Redmi Note 12 Pro',
+                brand: 'Xiaomi',
+                category: 'telefony',
+                price: 1499,
+                badge: '-20%',
+                specs: {
+                    procesor: 'MediaTek Dimensity 1080',
+                    ram: '8GB',
+                    pamięć: '256GB',
+                    ekran: '6.67" AMOLED 120Hz'
+                },
+                icon: '📱'
+            },
+            {
+                id: 6,
+                name: 'Galaxy A54 5G',
+                brand: 'Samsung',
+                category: 'telefony',
+                price: 1899,
+                specs: {
+                    procesor: 'Exynos 1380',
+                    ram: '8GB',
+                    pamięć: '256GB',
+                    ekran: '6.4" AMOLED 120Hz'
+                },
+                icon: '📱'
+            },
+            {
+                id: 7,
+                name: 'WH-1000XM5',
+                brand: 'Sony',
+                category: 'audio',
+                price: 1499,
+                badge: 'TOP',
+                specs: {
+                    typ: 'Nauszne bezprzewodowe',
+                    anc: 'Aktywne tłumienie',
+                    bateria: '30h z ANC',
+                    kodeki: 'LDAC, AAC'
+                },
+                icon: '🎧'
+            },
+            {
+                id: 8,
+                name: 'Momentum 4 Wireless',
+                brand: 'Sennheiser',
+                category: 'audio',
+                price: 1299,
+                specs: {
+                    typ: 'Nauszne bezprzewodowe',
+                    anc: 'Adaptacyjne ANC',
+                    bateria: '60h',
+                    kodeki: 'aptX Adaptive'
+                },
+                icon: '🎧'
+            },
+            {
+                id: 9,
+                name: 'ROG Strix G16',
+                brand: 'ASUS',
+                category: 'laptopy',
+                price: 4999,
+                badge: 'GAMING',
+                specs: {
+                    procesor: 'Intel i7-13650HX',
+                    ram: '16GB DDR5',
+                    gpu: 'RTX 4060 8GB',
+                    ekran: '16" FHD 165Hz'
+                },
+                icon: '💻'
+            },
+            {
+                id: 10,
+                name: 'IdeaPad Gaming 3',
+                brand: 'Lenovo',
+                category: 'laptopy',
+                price: 3799,
+                specs: {
+                    procesor: 'AMD Ryzen 5 6600H',
+                    ram: '16GB DDR5',
+                    gpu: 'RTX 3050 4GB',
+                    ekran: '15.6" FHD 120Hz'
+                },
+                icon: '💻'
+            },
+            {
+                id: 11,
+                name: 'Poco X5 Pro 5G',
+                brand: 'Xiaomi',
+                category: 'telefony',
+                price: 1399,
+                specs: {
+                    procesor: 'Snapdragon 778G',
+                    ram: '8GB',
+                    pamięć: '256GB',
+                    ekran: '6.67" AMOLED 120Hz'
+                },
+                icon: '📱'
+            },
+            {
+                id: 12,
+                name: 'Buds 2 Pro',
+                brand: 'Samsung',
+                category: 'audio',
+                price: 699,
+                badge: '-25%',
+                specs: {
+                    typ: 'TWS douszne',
+                    anc: 'Inteligentne ANC',
+                    bateria: '5h + 18h (etui)',
+                    kodeki: 'Samsung Scalable'
+                },
+                icon: '🎧'
+            },
+            {
+                id: 13,
+                name: 'LinkBuds S',
+                brand: 'Sony',
+                category: 'audio',
+                price: 799,
+                specs: {
+                    typ: 'TWS douszne',
+                    anc: 'Hi-Res ANC',
+                    bateria: '6h + 14h (etui)',
+                    kodeki: 'LDAC'
+                },
+                icon: '🎧'
+            },
+            {
+                id: 14,
+                name: 'XPS 13 Plus',
+                brand: 'Dell',
+                category: 'laptopy',
+                price: 5499,
+                badge: 'PREMIUM',
+                specs: {
+                    procesor: 'Intel i7-1360P',
+                    ram: '16GB LPDDR5',
+                    dysk: '512GB NVMe',
+                    ekran: '13.4" OLED 3.5K'
+                },
+                icon: '💻'
+            },
+            {
+                id: 15,
+                name: 'Yoga Slim 7 Pro',
+                brand: 'Lenovo',
+                category: 'laptopy',
+                price: 4299,
+                specs: {
+                    procesor: 'AMD Ryzen 7 6800HS',
+                    ram: '16GB LPDDR5',
+                    dysk: '1TB NVMe',
+                    ekran: '14.5" 3K 90Hz'
+                },
+                icon: '💻'
+            },
+            {
+                id: 16,
+                name: 'Galaxy S23 Ultra',
+                brand: 'Samsung',
+                category: 'telefony',
+                price: 4999,
+                badge: 'FLAGSHIP',
+                specs: {
+                    procesor: 'Snapdragon 8 Gen 2',
+                    ram: '12GB',
+                    pamięć: '512GB',
+                    ekran: '6.8" AMOLED 120Hz'
+                },
+                icon: '📱'
+            },
+            {
+                id: 17,
+                name: '13 Pro',
+                brand: 'Xiaomi',
+                category: 'telefony',
+                price: 3499,
+                specs: {
+                    procesor: 'Snapdragon 8 Gen 2',
+                    ram: '12GB',
+                    pamięć: '256GB',
+                    ekran: '6.73" AMOLED 120Hz'
+                },
+                icon: '📱'
+            }
+        ];
+
+        // State Management
+        let filteredProducts = [...products];
+        let compareList = [];
+        let cart = [];
+        let currentCategory = 'all';
+
+        // Initialize
+        document.addEventListener('DOMContentLoaded', () => {
+            renderProducts();
+            setupEventListeners();
+        });
+
+        // Event Listeners
+        function setupEventListeners() {
+            // Category selection
+            document.querySelectorAll('.category-card').forEach(card => {
+                card.addEventListener('click', () => {
+                    document.querySelectorAll('.category-card').forEach(c => c.classList.remove('active'));
+                    card.classList.add('active');
+                    currentCategory = card.dataset.category;
+                    applyFilters();
+                });
+            });
+
+            // Filters
+            document.getElementById('brandFilter').addEventListener('change', applyFilters);
+            document.getElementById('priceMin').addEventListener('input', applyFilters);
+            document.getElementById('priceMax').addEventListener('input', applyFilters);
+            document.getElementById('sortFilter').addEventListener('change', applyFilters);
+            document.getElementById('searchInput').addEventListener('input', applyFilters);
+        }
+
+        // Apply Filters
+        function applyFilters() {
+            const brandFilter = document.getElementById('brandFilter').value;
+            const priceMin = parseFloat(document.getElementById('priceMin').value) || 0;
+            const priceMax = parseFloat(document.getElementById('priceMax').value) || Infinity;
+            const searchTerm = document.getElementById('searchInput').value.toLowerCase();
+            const sortFilter = document.getElementById('sortFilter').value;
+
+            filteredProducts = products.filter(product => {
+                const matchCategory = currentCategory === 'all' || product.category === currentCategory;
+                const matchBrand = brandFilter === 'all' || product.brand.toLowerCase() === brandFilter;
+                const matchPrice = product.price >= priceMin && product.price <= priceMax;
+                const matchSearch = product.name.toLowerCase().includes(searchTerm) || 
+                                   product.brand.toLowerCase().includes(searchTerm);
+                
+                return matchCategory && matchBrand && matchPrice && matchSearch;
+            });
+
+            // Sort
+            if (sortFilter === 'price-asc') {
+                filteredProducts.sort((a, b) => a.price - b.price);
+            } else if (sortFilter === 'price-desc') {
+                filteredProducts.sort((a, b) => b.price - a.price);
+            } else if (sortFilter === 'name') {
+                filteredProducts.sort((a, b) => a.name.localeCompare(b.name));
+            }
+
+            renderProducts();
+        }
+
+        // Render Products
+        function renderProducts() {
+            const grid = document.getElementById('productsGrid');
+            grid.innerHTML = '';
+
+            filteredProducts.forEach(product => {
+                const card = document.createElement('div');
+                card.className = 'product-card';
+                card.innerHTML = `
+                    ${product.badge ? `<div class="product-badge">${product.badge}</div>` : ''}
+                    <input type="checkbox" class="compare-checkbox" 
+                           onchange="toggleCompare(${product.id})"
+                           ${compareList.some(p => p.id === product.id) ? 'checked' : ''}>
+                    <div class="product-image">
+                        <span>${product.icon}</span>
+                    </div>
+                    <div class="product-info">
+                        <div class="product-brand">${product.brand}</div>
+                        <div class="product-name">${product.name}</div>
+                        <ul class="product-specs">
+                            ${Object.entries(product.specs).map(([key, value]) => 
+                                `<li><strong>${key}:</strong> ${value}</li>`
+                            ).join('')}
+                        </ul>
+                        <div class="product-footer">
+                            <div class="product-price">
+                                ${product.price.toLocaleString('pl-PL')}
+                                <span class="price-currency">PLN</span>
+                            </div>
+                            <button class="add-to-cart" onclick="addToCart(${product.id})">
+                                Dodaj
+                            </button>
+                        </div>
+                    </div>
+                `;
+                grid.appendChild(card);
+            });
+        }
+
+        // Compare Functions
+        function toggleCompare(productId) {
+            const product = products.find(p => p.id === productId);
+            const index = compareList.findIndex(p => p.id === productId);
+
+            if (index > -1) {
+                compareList.splice(index, 1);
+            } else {
+                if (compareList.length >= 3) {
+                    alert('Możesz porównać maksymalnie 3 produkty');
+                    renderProducts(); // Reset checkboxes
+                    return;
+                }
+                compareList.push(product);
+            }
+
+            updateCompareBar();
+        }
+
+        function updateCompareBar() {
+            const bar = document.getElementById('compareBar');
+            const items = document.getElementById('compareItems');
+
+            if (compareList.length > 0) {
+                bar.classList.add('active');
+                items.innerHTML = compareList.map(product => `
+                    <div class="compare-item">
+                        ${product.icon} ${product.brand} ${product.name}
+                        <button class="remove-compare" onclick="toggleCompare(${product.id})">×</button>
+                    </div>
+                `).join('');
+            } else {
+                bar.classList.remove('active');
+            }
+        }
+
+        function clearCompare() {
+            compareList = [];
+            updateCompareBar();
+            renderProducts();
+        }
+
+        function showComparison() {
+            if (compareList.length < 2) {
+                alert('Wybierz przynajmniej 2 produkty do porównania');
+                return;
+            }
+
+            const modal = document.getElementById('comparisonModal');
+            const table = document.getElementById('comparisonTable');
+
+            // Get all unique spec keys
+            const allSpecs = new Set();
+            compareList.forEach(product => {
+                Object.keys(product.specs).forEach(key => allSpecs.add(key));
+            });
+
+            // Build comparison grid
+            let html = '<div class="comparison-grid">';
+            
+            // Header row
+            html += '<div class="comparison-cell header">Specyfikacja</div>';
+            compareList.forEach(product => {
+                html += `
+                    <div class="comparison-cell product-header">
+                        <div class="brand">${product.brand}</div>
+                        <div class="name">${product.name}</div>
+                        <div class="price">${product.price.toLocaleString('pl-PL')} PLN</div>
+                    </div>
+                `;
+            });
+
+            // Spec rows
+            allSpecs.forEach(spec => {
+                html += `<div class="comparison-cell header">${spec}</div>`;
+                compareList.forEach(product => {
+                    html += `<div class="comparison-cell">${product.specs[spec] || '—'}</div>`;
+                });
+            });
+
+            html += '</div>';
+            table.innerHTML = html;
+            modal.classList.add('active');
+        }
+
+        function closeComparison() {
+            document.getElementById('comparisonModal').classList.remove('active');
+        }
+
+        // Cart Functions
+        function addToCart(productId) {
+            const product = products.find(p => p.id === productId);
+            cart.push(product);
+            updateCartCount();
+            
+            // Animation feedback
+            const btn = event.target;
+            btn.textContent = '✓ Dodano';
+            btn.style.background = '#10b981';
+            setTimeout(() => {
+                btn.textContent = 'Dodaj';
+                btn.style.background = '';
+            }, 1500);
+        }
+
+        function updateCartCount() {
+            document.getElementById('cartCount').textContent = cart.length;
+        }
+
+        function toggleCart() {
+            if (cart.length === 0) {
+                alert('Koszyk jest pusty');
+                return;
+            }
+            
+            const items = cart.map(p => `${p.brand} ${p.name} - ${p.price} PLN`).join('\n');
+            const total = cart.reduce((sum, p) => sum + p.price, 0);
+            alert(`Produkty w koszyku:\n\n${items}\n\nRazem: ${total.toLocaleString('pl-PL')} PLN`);
+        }
+
+        // Click outside modal to close
+        document.getElementById('comparisonModal').addEventListener('click', (e) => {
+            if (e.target.id === 'comparisonModal') {
+                closeComparison();
+            }
+        });
+    </script>
+</body>
+</html>
